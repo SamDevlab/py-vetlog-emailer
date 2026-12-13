@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f6b80a866aafa28ea683e3a30d95c74167d7cebe
+          ref: 4bb9e479c27b57df52d5615c137f5ac87bd4ea55
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -34,6 +34,6 @@ jobs:
           cat "$RUNNER_TEMP/baseline.log"
           test "$result" -eq 1
           grep '2 failed' "$RUNNER_TEMP/baseline.log"
-          git checkout --detach f6b80a866aafa28ea683e3a30d95c74167d7cebe
+          git checkout --detach 4bb9e479c27b57df52d5615c137f5ac87bd4ea55
       - run: uv run --no-sync ruff check .
       - run: uv run --no-sync pytest tests/unit -v
