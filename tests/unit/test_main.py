@@ -128,17 +128,21 @@ def test_version_check(monkeypatch):
     [
         (
             "en",
-            "Dear doctor\n\n"
-            "Please notice the vaccines stock file as attachment and use those "
-            "quantities in case we need to buy vaccines in this month.\n\n"
-            "Let me know if any questions.\nThank you!\nhttps://vetlog.org/",
+            (
+                "Dear doctor\n\n"
+                "Please notice the vaccines stock file as attachment and use those "
+                "quantities in case we need to buy vaccines in this month.\n\n"
+                "Let me know if any questions.\nThank you!\nhttps://vetlog.org/"
+            ),
         ),
         (
             "es",
-            "Estimado médico\n\n"
-            "Favor de considerar las cantidades del archivo adjunto para cualquier "
-            "pedido de vacunas que se necesite durante el mes.\n\n"
-            "Déjanos saber si tienes alguna duda.\n¡Gracias!\nhttps://vetlog.org/",
+            (
+                "Estimado médico\n\n"
+                "Favor de considerar las cantidades del archivo adjunto para cualquier "
+                "pedido de vacunas que se necesite durante el mes.\n\n"
+                "Déjanos saber si tienes alguna duda.\n¡Gracias!\nhttps://vetlog.org/"
+            ),
         ),
     ],
 )
