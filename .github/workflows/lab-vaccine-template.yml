@@ -1,0 +1,39 @@
+name: Lab bilingual vaccine templates
+on:
+  push:
+    branches: [lab/cp111-vaccine-template]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13', '3.14']
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f6b80a866aafa28ea683e3a30d95c74167d7cebe
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install uv
+      - run: uv sync --locked --extra dev
+      - name: Reproduce missing template support
+        if: matrix.python == '3.12'
+        run: |
+          git checkout --detach 063bd778028e63e7b3b78e233ad1ed5aebc98077
+          set +e
+          uv run --no-sync pytest tests/unit/test_main.py -k test_cli_vaccine_stock_template > "$RUNNER_TEMP/baseline.log" 2>&1
+          result=$?
+          set -e
+          cat "$RUNNER_TEMP/baseline.log"
+          test "$result" -eq 1
+          grep '2 failed' "$RUNNER_TEMP/baseline.log"
+          git checkout --detach f6b80a866aafa28ea683e3a30d95c74167d7cebe
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync pytest tests/unit -v
